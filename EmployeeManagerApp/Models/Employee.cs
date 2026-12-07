@@ -9,13 +9,25 @@ namespace EmployeeManagerApp.Models
 
         [Required]
         [Display(Name = "Full Name")]
-        public string FullName { get; set; }
+        public string FullName { get; set; } = string.Empty;
 
         [Required]
-        public string Department { get; set; }
+        public string Department { get; set; } = string.Empty;
 
         [Range(1, 1000000)]
         [Column(TypeName = "decimal(18, 2)")]
         public decimal Salary { get; set; }
+
+        // NEW BUSINESS LOGIC FOR TESTING
+        public decimal CalculateAnnualBonus()
+        {
+            if (Salary < 0)
+            {
+                throw new ArgumentException("Salary cannot be negative.");
+            }
+
+            // Bonus is 10% of the salary
+            return Salary * 0.10m;
+        }
     }
 }
